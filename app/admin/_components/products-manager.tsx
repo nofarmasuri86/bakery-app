@@ -1,8 +1,8 @@
 'use client'
 
 import { useMemo, useRef, useState } from 'react'
-import Image from 'next/image'
 import { Loader2, Pencil, Search, Trash2, Upload, X } from 'lucide-react'
+import { ProductImage } from '@/components/product-image'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -15,9 +15,6 @@ import { AddProductForm } from './add-product-form'
 import type { Product } from '@/lib/types'
 
 const CATEGORIES = ['לחמים', 'מאפים', 'עוגות', 'עוגיות']
-const CATEGORY_EMOJI: Record<string, string> = {
-  'לחמים': '🍞', 'מאפים': '🥐', 'עוגות': '🎂', 'עוגיות': '🍪',
-}
 
 function EditForm({ product, onSave, onCancel }: {
   product: Product
@@ -211,13 +208,12 @@ export function ProductsManager({ initialProducts }: { initialProducts: Product[
               <div className="flex items-center gap-3">
                 {/* Thumbnail */}
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-muted">
-                  {p.image_url ? (
-                    <Image src={p.image_url} alt={p.name} fill className="object-cover" />
-                  ) : (
-                    <span className="flex h-full w-full items-center justify-center text-3xl select-none">
-                      {CATEGORY_EMOJI[p.category] ?? '🍰'}
-                    </span>
-                  )}
+                  <ProductImage
+                    imageUrl={p.image_url}
+                    category={p.category}
+                    alt={p.name}
+                    sizes="64px"
+                  />
                 </div>
 
                 {/* Info */}

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { Loader2, Minus, Plus, Trash2, ShoppingBasket } from 'lucide-react'
 import { toast } from 'sonner'
 import { useCart } from '@/components/cart-provider'
+import { ProductImage } from '@/components/product-image'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -67,11 +68,14 @@ export default function CartPage() {
           {items.map(({ product, quantity }) => (
             <Card key={product.id}>
               <CardContent className="flex items-center gap-3 p-4">
-                <span className="text-2xl select-none">
-                  {product.category === 'לחמים' ? '🍞'
-                    : product.category === 'עוגות' ? '🎂'
-                    : product.category === 'מאפים' ? '🥐' : '🍪'}
-                </span>
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-muted">
+                  <ProductImage
+                    imageUrl={product.image_url}
+                    category={product.category}
+                    alt={product.name}
+                    sizes="48px"
+                  />
+                </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold truncate">{product.name}</p>
                   <p className="text-sm text-muted-foreground">{product.price.toFixed(0)}₪ ליחידה</p>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Check, Plus } from 'lucide-react'
 import { useCart } from './cart-provider'
@@ -45,9 +45,13 @@ export function MenuProductCard({
     setTimeout(() => setAdded(false), 1400)
   }
 
-  const imageSrc = product.image_url ?? CATEGORY_PLACEHOLDER[product.category]
+  const imageSrc = product.image_url || CATEGORY_PLACEHOLDER[product.category]
   const fallbackEmoji = CATEGORY_EMOJI[product.category] ?? '🍰'
-  const showImage = imageSrc && !imgError
+
+  // Reset error whenever the source URL changes (e.g. admin uploads a real image)
+  useEffect(() => { setImgError(false) }, [imageSrc])
+
+  const showImage = !!imageSrc && !imgError
 
   return (
     <div className="group relative flex flex-col items-center px-4 py-8 text-center">
