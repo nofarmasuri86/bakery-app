@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Minus, Plus, Trash2, ShoppingBasket } from 'lucide-react'
+import { Loader2, Minus, Plus, Trash2, ShoppingBasket } from 'lucide-react'
 import { toast } from 'sonner'
 import { useCart } from '@/components/cart-provider'
 import { Button } from '@/components/ui/button'
@@ -145,7 +145,8 @@ export default function CartPage() {
                 <span>{total.toFixed(0)}₪</span>
               </div>
               <Button type="submit" className="w-full" size="lg" disabled={submitting}>
-                {submitting ? 'שולח...' : 'שלח הזמנה'}
+                {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                {submitting ? 'שולח הזמנה...' : 'שלח הזמנה 🥐'}
               </Button>
             </form>
           </CardContent>

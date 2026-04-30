@@ -13,9 +13,14 @@ export async function PATCH(
 
   try {
     const { id } = await params
-    const { status } = (await req.json()) as { status: OrderStatus }
+    const body = await req.json() as { status?: OrderStatus; paid?: boolean }
+    const patch: Record<string, unknown> = {}
+    if (body.status !== undefined) patch.status = body.status
+    if (body.paid !== undefined) patch.paid = body.paid
+    if (Object.keys(patch).length === 0)
+      return NextResponse.json({ error: 'Nothing to update' }, { status: 400 })
     const supabase = await createAdminClient()
-    const { error } = await supabase.from('orders').update({ status }).eq('id', id)
+    const { error } = await supabase.from('orders').update(patch).eq('id', id)
     if (error) throw error
     return NextResponse.json({ success: true })
   } catch (err) {

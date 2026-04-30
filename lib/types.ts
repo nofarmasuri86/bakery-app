@@ -24,6 +24,7 @@ export type Order = {
   customer_email: string | null
   status: OrderStatus
   total_price: number
+  paid: boolean
   notes: string | null
   pickup_date: string | null
   created_at: string
