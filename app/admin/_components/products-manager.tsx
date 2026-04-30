@@ -189,7 +189,7 @@ export function ProductsManager({ initialProducts }: { initialProducts: Product[
           <Input placeholder="חיפוש מוצר..." value={search}
             onChange={e => setSearch(e.target.value)} className="pr-9" />
         </div>
-        <Select value={filterCat} onValueChange={setFilterCat}>
+        <Select value={filterCat} onValueChange={v => setFilterCat(v ?? 'all')}>
           <SelectTrigger className="w-40">
             <SelectValue placeholder="קטגוריה" />
           </SelectTrigger>

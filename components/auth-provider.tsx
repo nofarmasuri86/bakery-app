@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState } from 'react'
-import type { User } from '@supabase/supabase-js'
+import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js'
 import { getBrowserClient } from '@/lib/supabase/browser'
 
 type AuthContextValue = {
@@ -29,14 +29,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const supabase = getBrowserClient()
 
-    supabase.auth.getSession().then(async ({ data }) => {
-      const sessionUser = data.session?.user ?? null
+    async function init() {
+      const { data: { session } } = await supabase.auth.getSession()
+      const sessionUser = session?.user ?? null
       setUser(sessionUser)
       setIsAdmin(sessionUser ? await fetchIsAdmin(sessionUser.id) : false)
       setLoading(false)
-    })
+    }
+    void init()
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event: AuthChangeEvent, session: Session | null) => {
       const sessionUser = session?.user ?? null
       setUser(sessionUser)
       setIsAdmin(sessionUser ? await fetchIsAdmin(sessionUser.id) : false)

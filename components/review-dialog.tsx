@@ -100,7 +100,7 @@ export function ReviewDialog({
       .select('rating')
       .eq('product_id', productId)
     if (data && data.length > 0) {
-      setAvgRating(data.reduce((s, r) => s + r.rating, 0) / data.length)
+      setAvgRating(data.reduce((s: number, r: { rating: number }) => s + r.rating, 0) / data.length)
       setReviewCount(data.length)
     }
   }
@@ -114,7 +114,7 @@ export function ReviewDialog({
       .order('created_at', { ascending: false })
     if (data) {
       setReviews(data)
-      const mine = data.find(r => r.user_id === user?.id)
+      const mine = data.find((r: { user_id: string; rating: number; content: string | null }) => r.user_id === user?.id)
       if (mine) {
         setMyRating(mine.rating)
         setMyContent(mine.content ?? '')
