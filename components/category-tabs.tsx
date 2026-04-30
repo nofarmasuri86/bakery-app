@@ -6,10 +6,11 @@ import { cn } from '@/lib/utils'
 import type { Product } from '@/lib/types'
 
 const CATEGORIES = [
-  { id: 'all',          label: 'הכל',           emoji: '✨' },
-  { id: 'לחמים וחלות', label: 'לחמים וחלות',  emoji: '🍞' },
-  { id: 'מאפים',       label: 'מאפים',          emoji: '🥐' },
-  { id: 'עוגות ראווה', label: 'עוגות ראווה',  emoji: '🎂' },
+  { id: 'all',     label: 'הכל',    emoji: '✨' },
+  { id: 'לחמים',  label: 'לחמים',  emoji: '🍞' },
+  { id: 'מאפים',  label: 'מאפים',  emoji: '🥐' },
+  { id: 'עוגות',  label: 'עוגות',  emoji: '🎂' },
+  { id: 'עוגיות', label: 'עוגיות', emoji: '🍪' },
 ]
 
 export function CategoryTabs({
@@ -27,7 +28,7 @@ export function CategoryTabs({
 
   return (
     <>
-      {/* ── Category Tabs ── */}
+      {/* Category filter tabs */}
       <nav
         className="mb-10 flex flex-wrap items-center justify-center gap-2"
         dir="rtl"
@@ -41,7 +42,7 @@ export function CategoryTabs({
             className={cn(
               'flex items-center gap-1.5 rounded-full border px-5 py-2 text-sm font-medium transition-all duration-200',
               active === cat.id
-                ? 'border-amber-500 bg-amber-600 text-white shadow-[0_0_20px_rgba(217,119,6,0.35)]'
+                ? 'border-amber-500 bg-amber-600 text-white shadow-[0_0_20px_rgba(217,119,6,0.4)]'
                 : 'border-amber-600/25 bg-transparent text-amber-400/65 hover:border-amber-500/55 hover:text-amber-300',
             )}
           >
@@ -51,27 +52,23 @@ export function CategoryTabs({
         ))}
       </nav>
 
-      {/* ── Thin divider ── */}
+      {/* Divider */}
       <div className="mx-auto mb-10 h-px w-24 bg-gradient-to-r from-transparent via-amber-600/40 to-transparent" />
 
-      {/* ── Product Grid ── */}
+      {/* Product grid */}
       {filtered.length === 0 ? (
         <p className="py-20 text-center text-neutral-500">אין מוצרים בקטגוריה זו</p>
       ) : (
         <div
           key={active}
-          className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {filtered.map((product, i) => (
-            <div key={product.id}>
-              <MenuProductCard
-                product={product}
-                initialFavorited={favSet.has(product.id)}
-              />
-              {i < filtered.length - 1 && (
-                <div className="mx-auto h-px w-16 bg-white/5 sm:hidden" />
-              )}
-            </div>
+          {filtered.map(product => (
+            <MenuProductCard
+              key={product.id}
+              product={product}
+              initialFavorited={favSet.has(product.id)}
+            />
           ))}
         </div>
       )}

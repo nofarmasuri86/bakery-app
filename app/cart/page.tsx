@@ -52,7 +52,7 @@ export default function CartPage() {
         <ShoppingBasket className="h-16 w-16 text-muted-foreground" />
         <h2 className="text-2xl font-bold">הסל שלך ריק</h2>
         <p className="text-muted-foreground">חזור לתפריט ובחר מוצרים טעימים</p>
-        <Button asChild size="lg"><Link href="/">לתפריט</Link></Button>
+        <Link href="/"><Button size="lg">לתפריט</Button></Link>
       </div>
     )
   }

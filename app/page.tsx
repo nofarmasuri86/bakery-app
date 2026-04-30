@@ -23,26 +23,23 @@ export default async function Page() {
 
   return (
     <div>
-      {/* ───── HERO — bread photo simulation ───── */}
+      {/* ───── HERO — real bread photo ───── */}
       <section
         className="relative overflow-hidden"
-        style={{ height: '44vh', minHeight: '300px' }}
+        style={{ height: '50vh', minHeight: '320px' }}
       >
-        {/* Warm amber gradient base */}
-        <div className="absolute inset-0 bg-gradient-to-b from-amber-900 via-amber-800 to-neutral-900" />
-
-        {/* Background bread emojis — blurred, layered to simulate a photo */}
-        <div className="absolute inset-0 overflow-hidden select-none" aria-hidden>
-          <span className="absolute -top-4 -left-6 text-[200px] opacity-50 blur-[3px]">🍞</span>
-          <span className="absolute top-2 left-[28%] text-[130px] opacity-35 blur-[2px]">🥖</span>
-          <span className="absolute -top-6 right-4 text-[170px] opacity-45 blur-[2px]">🍞</span>
-          <span className="absolute top-6 right-[22%] text-[110px] opacity-30 blur-[1px]">🫓</span>
-          <span className="absolute top-10 left-[52%] text-[90px] opacity-25">🥐</span>
-          <span className="absolute top-0 left-[12%] text-[85px] opacity-20 blur-[1px]">🥖</span>
-        </div>
-
+        {/* Real bread photo from Unsplash */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&q=80&auto=format&fit=crop')",
+          }}
+        />
+        {/* Dark overlay to blend into menu section */}
+        <div className="absolute inset-0 bg-neutral-900/40" />
         {/* Fade to dark at bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#1a1714] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#1a1714] to-transparent" />
       </section>
 
       {/* ───── DARK MENU SECTION ───── */}
